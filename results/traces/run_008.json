@@ -1,0 +1,193 @@
+{
+  "run_id": 8,
+  "sample": "tasky_invitation.tsx",
+  "hint": "/invitations/accept — прийняття запрошення до команди",
+  "status": "approved",
+  "llm_calls": 5,
+  "tokens": 13472,
+  "elapsed_s": 11.22,
+  "reviewed": true,
+  "route": [
+    "validate_request[valid]",
+    "kb_context",
+    "perceivable_auditor",
+    "understandable_auditor",
+    "operable_auditor",
+    "audit_join",
+    "report_writer",
+    "check_report[valid]",
+    "report_critic",
+    "decide[approve]",
+    "build_report"
+  ],
+  "kb_citations": [
+    "[[Запрошення до команди#Прийняття]]",
+    "[[Клієнтська частина React#Сторінки і маршрути]]",
+    "[[Розбіжності документації і коду#Відхилення запрошення]]",
+    "[[Клієнтська частина React#Принципи UI]]"
+  ],
+  "warnings": [],
+  "error": "",
+  "events": [
+    {
+      "t": 0.01,
+      "node": "validate_request",
+      "label": "Перевірка запиту",
+      "detail": "запит прийнято",
+      "route": "valid",
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 0.38,
+      "node": "kb_context",
+      "label": "Контекст з бази знань",
+      "detail": "знайдено джерел: 4",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 3.8,
+      "node": "perceivable_auditor",
+      "label": "Аудитор Perceivable (1.x.x)",
+      "detail": "порушень: 2, виконано критеріїв: 4",
+      "route": null,
+      "model_call": true,
+      "tokens": 2124
+    },
+    {
+      "t": 4.07,
+      "node": "understandable_auditor",
+      "label": "Аудитор Understandable/Robust (3.x.x, 4.1.x)",
+      "detail": "порушень: 1, виконано критеріїв: 4",
+      "route": null,
+      "model_call": true,
+      "tokens": 2076
+    },
+    {
+      "t": 7.54,
+      "node": "operable_auditor",
+      "label": "Аудитор Operable (2.x.x)",
+      "detail": "порушень: 1, виконано критеріїв: 5",
+      "route": null,
+      "model_call": true,
+      "tokens": 2058
+    },
+    {
+      "t": 7.54,
+      "node": "audit_join",
+      "label": "Об'єднання знахідок",
+      "detail": "знахідки трьох аудиторів об'єднано",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 10.45,
+      "node": "report_writer",
+      "label": "Укладач звіту",
+      "detail": "чернетка: 4 порушень, conformance=fails_A",
+      "route": null,
+      "model_call": true,
+      "tokens": 4042
+    },
+    {
+      "t": 10.46,
+      "node": "check_report",
+      "label": "Детермінована перевірка WCAG",
+      "detail": "формат WCAG коректний",
+      "route": "valid",
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 11.21,
+      "node": "report_critic",
+      "label": "Рецензент звіту",
+      "detail": "вердикт: approve, оцінка 10/10",
+      "route": null,
+      "model_call": true,
+      "tokens": 3172
+    },
+    {
+      "t": 11.22,
+      "node": "decide",
+      "label": "Рішення після рецензії",
+      "detail": "рішення ухвалено",
+      "route": "approve",
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 11.22,
+      "node": "build_report",
+      "label": "Підсумковий звіт",
+      "detail": "статус: approved",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    }
+  ],
+  "final": {
+    "status": "approved",
+    "rounds": 1,
+    "report": {
+      "screen_title": "Invitation Accept Page",
+      "summary": "Сторінка прийняття запрошення має проблеми з доступністю динамічного контенту та іконок. Відсутність сповіщень про зміни статусу через aria-live заважає користувачам допоміжних технологій зрозуміти результат операції. Також існують технічні недоліки в маркуванні декоративних елементів, які потребують виправлення для покращення інклюзивності інтерфейсу.",
+      "violations": [
+        {
+          "criterion": "1.3.1",
+          "criterion_name": "Info and Relationships",
+          "level": "A",
+          "element": "StatusMessage component container",
+          "issue": "Статус повідомлення оновлюється динамічно, але не має належної ролі (status або alert), тому не оголошується допоміжними технологіями.",
+          "fix": "Додати атрибут role='status' або role='alert' до контейнера компонента StatusMessage.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "4.1.3",
+          "criterion_name": "Status Messages",
+          "level": "AA",
+          "element": "StatusMessage component rendering dynamic state",
+          "issue": "Динамічні повідомлення про успіх або помилку прийняття запрошення не оголошуються автоматично для користувачів з екранними читцями.",
+          "fix": "Додати 'role=\"status\"' або 'aria-live=\"polite\"' до контейнера StatusMessage для автоматичного сповіщення користувача.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "2.4.3",
+          "criterion_name": "Focus Order",
+          "level": "A",
+          "element": "Dynamic status messages in StatusMessage component",
+          "issue": "При зміні статусу фокус клавіатури не корелюється з оновленням, що ускладнює навігацію користувачам з порушеннями зору.",
+          "fix": "Використати aria-live='polite' для контейнера, щоб забезпечити коректне сповіщення про зміну стану без примусового переміщення фокусу.",
+          "severity": "moderate"
+        },
+        {
+          "criterion": "1.1.1",
+          "criterion_name": "Non-text Content",
+          "level": "A",
+          "element": "div containing CheckCircle2 or MailCheck icon",
+          "issue": "Декоративні іконки не мають aria-hidden='true', через що екранні читці можуть помилково сприймати їх як зображення.",
+          "fix": "Додати атрибут aria-hidden='true' до обгортки іконки або безпосередньо до компонентів Lucide.",
+          "severity": "minor"
+        }
+      ],
+      "priority_fixes": [
+        "Додати role='status' до контейнера StatusMessage.",
+        "Встановити aria-hidden='true' на всі декоративні іконки.",
+        "Налаштувати aria-live='polite' для динамічних повідомлень."
+      ],
+      "conformance": "fails_A",
+      "kb_refs": [
+        "[[Клієнтська частина React#Принципи UI]]",
+        "[[Клієнтська частина React#Сторінки і маршрути]]",
+        "[[Запрошення до команди#Прийняття]]"
+      ]
+    },
+    "removed_violations": [],
+    "critic_issues": [],
+    "reasons": [],
+    "markdown": "# Аудит доступності (WCAG 2.2): Invitation Accept Page\n**Статус:** схвалено критиком; чернеток: 1; відповідність: `fails_A`\n\nСторінка прийняття запрошення має проблеми з доступністю динамічного контенту та іконок. Відсутність сповіщень про зміни статусу через aria-live заважає користувачам допоміжних технологій зрозуміти результат операції. Також існують технічні недоліки в маркуванні декоративних елементів, які потребують виправлення для покращення інклюзивності інтерфейсу.\n\n| # | Критерій | Рівень | Серйозність | Елемент | Проблема | Виправлення |\n|---|---|---|---|---|---|---|\n| 1 | 1.3.1 Info and Relationships | A | serious | StatusMessage component container | Статус повідомлення оновлюється динамічно, але не має належної ролі (status або alert), тому не оголошується допоміжними технологіями. | Додати атрибут role='status' або role='alert' до контейнера компонента StatusMessage. |\n| 2 | 4.1.3 Status Messages | AA | serious | StatusMessage component rendering dynamic state | Динамічні повідомлення про успіх або помилку прийняття запрошення не оголошуються автоматично для користувачів з екранними читцями. | Додати 'role=\"status\"' або 'aria-live=\"polite\"' до контейнера StatusMessage для автоматичного сповіщення користувача. |\n| 3 | 2.4.3 Focus Order | A | moderate | Dynamic status messages in StatusMessage component | При зміні статусу фокус клавіатури не корелюється з оновленням, що ускладнює навігацію користувачам з порушеннями зору. | Використати aria-live='polite' для контейнера, щоб забезпечити коректне сповіщення про зміну стану без примусового переміщення фокусу. |\n| 4 | 1.1.1 Non-text Content | A | minor | div containing CheckCircle2 or MailCheck icon | Декоративні іконки не мають aria-hidden='true', через що екранні читці можуть помилково сприймати їх як зображення. | Додати атрибут aria-hidden='true' до обгортки іконки або безпосередньо до компонентів Lucide. |\n\n## Першочергові виправлення\n1. Додати role='status' до контейнера StatusMessage.\n2. Встановити aria-hidden='true' на всі декоративні іконки.\n3. Налаштувати aria-live='polite' для динамічних повідомлень.\n\n## Контекст проєкту (база знань)\n- [[Клієнтська частина React#Принципи UI]]\n- [[Клієнтська частина React#Сторінки і маршрути]]\n- [[Запрошення до команди#Прийняття]]"
+  }
+}

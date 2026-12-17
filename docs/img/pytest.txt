@@ -1,0 +1,36 @@
+collecting ... collected 35 items / 1 deselected / 34 selected
+tests/test_exporter.py::test_export_markdown_format_for_developer PASSED
+tests/test_exporter.py::test_export_rejected_run_is_impossible PASSED
+tests/test_exporter.py::test_save_to_inbox_requires_approval_and_never_overwrites PASSED
+tests/test_graph_context.py::test_context_node_feeds_report_writer PASSED
+tests/test_graph_context.py::test_graph_works_when_kb_unavailable PASSED
+tests/test_graph_context.py::test_kb_query_strips_markup PASSED
+tests/test_journal.py::test_metrics_and_rating PASSED
+tests/test_journal.py::test_csv_export PASSED
+tests/test_service.py::test_kb_answer_has_sources_openable_in_obsidian PASSED
+tests/test_service.py::test_kb_answer_flags_invented_citations_and_not_found PASSED
+tests/test_service.py::test_audit_uses_kb_context_and_mandatory_reviewer PASSED
+tests/test_service.py::test_unreviewed_report_needs_human_review PASSED
+tests/test_service.py::test_save_to_kb_only_after_approval PASSED
+tests/test_service.py::test_rejected_request_is_not_exportable PASSED
+tests/test_service.py::test_upload_html_and_screenshot PASSED
+tests/test_service.py::test_session_limits PASSED
+tests/test_sus.py::test_sus_formula PASSED
+tests/test_ui.py::test_three_tabs PASSED
+tests/test_ui.py::test_chat_with_sources_keeps_history PASSED
+tests/test_ui.py::test_run_team_shows_result_and_export PASSED
+tests/test_ui.py::test_human_in_the_loop PASSED
+tests/test_ui.py::test_session_limit_disables_run PASSED
+tests/test_ui.py::test_missing_config_message PASSED
+tests/unit/test_nodes.py::test_wcag_catalog PASSED
+tests/unit/test_nodes.py::test_criterion_format PASSED
+tests/unit/test_nodes.py::test_check_request_accepts_screen PASSED
+tests/unit/test_nodes.py::test_check_request_rejects PASSED
+tests/unit/test_nodes.py::test_validate_report_ok PASSED
+tests/unit/test_nodes.py::test_validate_report_format_and_unknown PASSED
+tests/unit/test_nodes.py::test_validate_report_unconfirmed_and_level PASSED
+tests/unit/test_nodes.py::test_validate_report_conformance_and_schema PASSED
+tests/unit/test_nodes.py::test_expected_conformance PASSED
+tests/unit/test_nodes.py::test_decide_route PASSED
+tests/unit/test_nodes.py::test_check_route PASSED
+====================== 34 passed, 1 deselected in 5.09s =======================

@@ -1,0 +1,292 @@
+{
+  "run_id": 5,
+  "sample": "q4_dashboard.txt",
+  "hint": "q4_dashboard",
+  "status": "approved",
+  "llm_calls": 5,
+  "tokens": 17041,
+  "elapsed_s": 25.53,
+  "reviewed": true,
+  "route": [
+    "validate_request[valid]",
+    "kb_context",
+    "understandable_auditor",
+    "operable_auditor",
+    "perceivable_auditor",
+    "audit_join",
+    "report_writer",
+    "check_report[valid]",
+    "report_critic",
+    "decide[approve]",
+    "build_report"
+  ],
+  "kb_citations": [
+    "[[Тест-кейси Tasky#Позитивні сценарії]]",
+    "[[Аналоги Trello і Jira#Trello]]",
+    "[[Доменна модель Tasky#Сутності]]",
+    "[[Проблеми невеликих команд#Як Tasky їх розв'язує]]"
+  ],
+  "warnings": [],
+  "error": "",
+  "events": [
+    {
+      "t": 0.01,
+      "node": "validate_request",
+      "label": "Перевірка запиту",
+      "detail": "запит прийнято",
+      "route": "valid",
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 0.48,
+      "node": "kb_context",
+      "label": "Контекст з бази знань",
+      "detail": "знайдено джерел: 4",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 4.41,
+      "node": "understandable_auditor",
+      "label": "Аудитор Understandable/Robust (3.x.x, 4.1.x)",
+      "detail": "порушень: 6, виконано критеріїв: 2",
+      "route": null,
+      "model_call": true,
+      "tokens": 1702
+    },
+    {
+      "t": 7.74,
+      "node": "operable_auditor",
+      "label": "Аудитор Operable (2.x.x)",
+      "detail": "порушень: 7, виконано критеріїв: 2",
+      "route": null,
+      "model_call": true,
+      "tokens": 1783
+    },
+    {
+      "t": 11.18,
+      "node": "perceivable_auditor",
+      "label": "Аудитор Perceivable (1.x.x)",
+      "detail": "порушень: 3, виконано критеріїв: 2",
+      "route": null,
+      "model_call": true,
+      "tokens": 1341
+    },
+    {
+      "t": 11.19,
+      "node": "audit_join",
+      "label": "Об'єднання знахідок",
+      "detail": "знахідки трьох аудиторів об'єднано",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 23.85,
+      "node": "report_writer",
+      "label": "Укладач звіту",
+      "detail": "чернетка: 15 порушень, conformance=fails_A",
+      "route": null,
+      "model_call": true,
+      "tokens": 6800
+    },
+    {
+      "t": 23.85,
+      "node": "check_report",
+      "label": "Детермінована перевірка WCAG",
+      "detail": "формат WCAG коректний",
+      "route": "valid",
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 25.52,
+      "node": "report_critic",
+      "label": "Рецензент звіту",
+      "detail": "вердикт: approve, оцінка 10/10",
+      "route": null,
+      "model_call": true,
+      "tokens": 5415
+    },
+    {
+      "t": 25.52,
+      "node": "decide",
+      "label": "Рішення після рецензії",
+      "detail": "рішення ухвалено",
+      "route": "approve",
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 25.53,
+      "node": "build_report",
+      "label": "Підсумковий звіт",
+      "detail": "статус: approved",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    }
+  ],
+  "final": {
+    "status": "approved",
+    "rounds": 1,
+    "report": {
+      "screen_title": "Дошка задач (Канбан)",
+      "summary": "Аудит виявив критичні проблеми з доступністю канбан-дошки, зокрема неможливість керування задачами з клавіатури, прихований індикатор фокусу та відсутність текстових міток статусів колонок. Складні жести перетягування та непередбачувані гарячі клавіші створюють бар'єри для користувачів з обмеженими можливостями. Необхідно впровадити стандартні елементи керування, забезпечити підтримку ARIA для динамічних оновлень та виправити візуальні недоліки інтерфейсу.",
+      "violations": [
+        {
+          "criterion": "2.1.1",
+          "criterion_name": "Keyboard",
+          "level": "A",
+          "element": "Task cards",
+          "issue": "Cards can only be moved via drag-and-drop, making them inaccessible to keyboard-only users.",
+          "fix": "Implement keyboard-accessible menus or arrow-key controls to move tasks between columns.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "2.4.7",
+          "criterion_name": "Focus Visible",
+          "level": "AA",
+          "element": "Global CSS",
+          "issue": "The global removal of focus indicators makes it impossible for keyboard users to identify which element has focus.",
+          "fix": "Remove *:focus { outline: none } and implement a high-contrast visual focus indicator for all interactive elements.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "3.2.1",
+          "criterion_name": "On Focus",
+          "level": "A",
+          "element": "Keyboard navigation elements",
+          "issue": "Sticky header overlays focused elements making them hidden, causing confusion during keyboard navigation.",
+          "fix": "Ensure that the header layout allows content to remain visible when scrolled into view or provide padding to account for fixed elements.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "2.1.2",
+          "criterion_name": "No Keyboard Trap",
+          "level": "A",
+          "element": "Modal dialog",
+          "issue": "The modal does not trap keyboard focus, and cannot be closed with the Esc key, making it difficult for keyboard users to exit.",
+          "fix": "Implement a focus trap for the modal and add a listener for the Esc key to close it.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "3.2.2",
+          "criterion_name": "On Input",
+          "level": "A",
+          "element": "Keyboard shortcuts (d)",
+          "issue": "A single-key shortcut 'd' deletes a task unexpectedly, which can lead to accidental data loss without confirmation.",
+          "fix": "Implement a sequence-based shortcut or require a modifier key (e.g., Ctrl+d) and add a confirmation dialogue.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "3.3.1",
+          "criterion_name": "Error Identification",
+          "level": "A",
+          "element": "Modal close action",
+          "issue": "The modal lacks proper keyboard support (Esc) and role attributes, making it unclear how to interact with or exit the window.",
+          "fix": "Add role='dialog' to the modal, support the Esc key to close, and use a button element for the close control.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "4.1.2",
+          "criterion_name": "Name, Role, Value",
+          "level": "A",
+          "element": "Close icon (div)",
+          "issue": "The close button is a div without a role, making it inaccessible to screen readers.",
+          "fix": "Change the div to a <button> element with an aria-label='Close'.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "4.1.3",
+          "criterion_name": "Status Messages",
+          "level": "AA",
+          "element": "Toast notifications",
+          "issue": "Toasts disappear automatically and lack ARIA status roles, so screen readers do not announce the task creation result.",
+          "fix": "Add role='status' or aria-live='polite' to the toast notification container.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "1.4.1",
+          "criterion_name": "Use of Color",
+          "level": "A",
+          "element": "Column headers",
+          "issue": "Columns are identified only by color, meaning color is the only visual means of conveying status information.",
+          "fix": "Add text labels to headers or use descriptive icons with alt text in addition to color indicators.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "2.5.7",
+          "criterion_name": "Dragging Movements",
+          "level": "AA",
+          "element": "Task cards",
+          "issue": "Task moving relies exclusively on a complex dragging gesture without a simple pointer alternative.",
+          "fix": "Provide a simple click-based alternative for moving items between columns.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "2.4.11",
+          "criterion_name": "Focus Not Obscured (Minimum)",
+          "level": "AA",
+          "element": "Sticky header",
+          "issue": "The sticky header overlays elements, hiding the focus indicator when navigating via keyboard.",
+          "fix": "Add sufficient top padding to the content area or adjust layout to ensure focused elements remain visible.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "2.1.4",
+          "criterion_name": "Character Key Shortcuts",
+          "level": "A",
+          "element": "Task cards (shortcut 'd')",
+          "issue": "The single-key shortcut 'd' for deletion cannot be disabled, leading to accidental deletions.",
+          "fix": "Allow users to remap the shortcut or require a modifier key (e.g., Ctrl+D).",
+          "severity": "moderate"
+        },
+        {
+          "criterion": "2.5.8",
+          "criterion_name": "Target Size (Minimum)",
+          "level": "AA",
+          "element": "Filter icons",
+          "issue": "Icons are 18x18px and placed tightly together, failing the 24x24px minimum target size requirement.",
+          "fix": "Increase the hit area of each icon to at least 24x24px including spacing.",
+          "severity": "moderate"
+        },
+        {
+          "criterion": "1.4.11",
+          "criterion_name": "Non-text Contrast",
+          "level": "AA",
+          "element": "Filter icons",
+          "issue": "Icons are placed too close together, which may result in poor contrast and difficulty in identifying individual interactive targets.",
+          "fix": "Increase spacing between icons to ensure they are visually distinct and identifiable.",
+          "severity": "moderate"
+        },
+        {
+          "criterion": "3.2.3",
+          "criterion_name": "Consistent Navigation",
+          "level": "AA",
+          "element": "Columns headings",
+          "issue": "Columns are identified only by color, which lacks text labels needed for users to understand the current task state.",
+          "fix": "Add text labels to column headers describing their purpose (e.g., 'Blocked', 'Done').",
+          "severity": "moderate"
+        }
+      ],
+      "priority_fixes": [
+        "Restore focus indicators by removing global outline: none and defining visible focus styles.",
+        "Implement keyboard-accessible mechanisms for task movement (e.g., context menu).",
+        "Add explicit text labels to all Kanban column headers.",
+        "Fix sticky header layout to prevent it from obscuring focused elements.",
+        "Add role='dialog', focus trapping, and Esc key handling to the 'New Task' modal."
+      ],
+      "conformance": "fails_A",
+      "kb_refs": [
+        "[[Аналоги Trello і Jira#Trello]]"
+      ]
+    },
+    "removed_violations": [],
+    "critic_issues": [],
+    "reasons": [],
+    "markdown": "# Аудит доступності (WCAG 2.2): Дошка задач (Канбан)\n**Статус:** схвалено критиком; чернеток: 1; відповідність: `fails_A`\n\nАудит виявив критичні проблеми з доступністю канбан-дошки, зокрема неможливість керування задачами з клавіатури, прихований індикатор фокусу та відсутність текстових міток статусів колонок. Складні жести перетягування та непередбачувані гарячі клавіші створюють бар'єри для користувачів з обмеженими можливостями. Необхідно впровадити стандартні елементи керування, забезпечити підтримку ARIA для динамічних оновлень та виправити візуальні недоліки інтерфейсу.\n\n| # | Критерій | Рівень | Серйозність | Елемент | Проблема | Виправлення |\n|---|---|---|---|---|---|---|\n| 1 | 2.1.1 Keyboard | A | critical | Task cards | Cards can only be moved via drag-and-drop, making them inaccessible to keyboard-only users. | Implement keyboard-accessible menus or arrow-key controls to move tasks between columns. |\n| 2 | 2.4.7 Focus Visible | AA | critical | Global CSS | The global removal of focus indicators makes it impossible for keyboard users to identify which element has focus. | Remove *:focus { outline: none } and implement a high-contrast visual focus indicator for all interactive elements. |\n| 3 | 3.2.1 On Focus | A | serious | Keyboard navigation elements | Sticky header overlays focused elements making them hidden, causing confusion during keyboard navigation. | Ensure that the header layout allows content to remain visible when scrolled into view or provide padding to account for fixed elements. |\n| 4 | 2.1.2 No Keyboard Trap | A | serious | Modal dialog | The modal does not trap keyboard focus, and cannot be closed with the Esc key, making it difficult for keyboard users to exit. | Implement a focus trap for the modal and add a listener for the Esc key to close it. |\n| 5 | 3.2.2 On Input | A | serious | Keyboard shortcuts (d) | A single-key shortcut 'd' deletes a task unexpectedly, which can lead to accidental data loss without confirmation. | Implement a sequence-based shortcut or require a modifier key (e.g., Ctrl+d) and add a confirmation dialogue. |\n| 6 | 3.3.1 Error Identification | A | serious | Modal close action | The modal lacks proper keyboard support (Esc) and role attributes, making it unclear how to interact with or exit the window. | Add role='dialog' to the modal, support the Esc key to close, and use a button element for the close control. |\n| 7 | 4.1.2 Name, Role, Value | A | serious | Close icon (div) | The close button is a div without a role, making it inaccessible to screen readers. | Change the div to a <button> element with an aria-label='Close'. |\n| 8 | 4.1.3 Status Messages | AA | serious | Toast notifications | Toasts disappear automatically and lack ARIA status roles, so screen readers do not announce the task creation result. | Add role='status' or aria-live='polite' to the toast notification container. |\n| 9 | 1.4.1 Use of Color | A | serious | Column headers | Columns are identified only by color, meaning color is the only visual means of conveying status information. | Add text labels to headers or use descriptive icons with alt text in addition to color indicators. |\n| 10 | 2.5.7 Dragging Movements | AA | serious | Task cards | Task moving relies exclusively on a complex dragging gesture without a simple pointer alternative. | Provide a simple click-based alternative for moving items between columns. |\n| 11 | 2.4.11 Focus Not Obscured (Minimum) | AA | serious | Sticky header | The sticky header overlays elements, hiding the focus indicator when navigating via keyboard. | Add sufficient top padding to the content area or adjust layout to ensure focused elements remain visible. |\n| 12 | 2.1.4 Character Key Shortcuts | A | moderate | Task cards (shortcut 'd') | The single-key shortcut 'd' for deletion cannot be disabled, leading to accidental deletions. | Allow users to remap the shortcut or require a modifier key (e.g., Ctrl+D). |\n| 13 | 2.5.8 Target Size (Minimum) | AA | moderate | Filter icons | Icons are 18x18px and placed tightly together, failing the 24x24px minimum target size requirement. | Increase the hit area of each icon to at least 24x24px including spacing. |\n| 14 | 1.4.11 Non-text Contrast | AA | moderate | Filter icons | Icons are placed too close together, which may result in poor contrast and difficulty in identifying individual interactive targets. | Increase spacing between icons to ensure they are visually distinct and identifiable. |\n| 15 | 3.2.3 Consistent Navigation | AA | moderate | Columns headings | Columns are identified only by color, which lacks text labels needed for users to understand the current task state. | Add text labels to column headers describing their purpose (e.g., 'Blocked', 'Done'). |\n\n## Першочергові виправлення\n1. Restore focus indicators by removing global outline: none and defining visible focus styles.\n2. Implement keyboard-accessible mechanisms for task movement (e.g., context menu).\n3. Add explicit text labels to all Kanban column headers.\n4. Fix sticky header layout to prevent it from obscuring focused elements.\n5. Add role='dialog', focus trapping, and Esc key handling to the 'New Task' modal.\n\n## Контекст проєкту (база знань)\n- [[Аналоги Trello і Jira#Trello]]"
+  }
+}

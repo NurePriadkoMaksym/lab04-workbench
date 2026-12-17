@@ -1,0 +1,35 @@
+[project]
+name = "lab04-workbench"
+version = "1.0.0"
+description = "Lab 04: workbench of a UX designer (WCAG 2.2 audit) on top of the MAS (lab 03) and the Obsidian knowledge base (lab 02)"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "google-adk==2.16.1",
+    "google-genai>=2.34.0",
+    "chromadb==1.5.9",
+    "python-frontmatter>=1.1.0",
+    "python-dotenv>=1.0.0",
+    "streamlit>=1.50,<2",
+    "pandas>=2.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2,<10.0.0",
+    "pytest-asyncio>=1.0.0,<2.0.0",
+]
+e2e = [
+    "pytest-playwright>=0.7",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-m \"not e2e\""
+asyncio_default_fixture_loop_scope = "session"
+markers = ["e2e: end-to-end browser test (Playwright), skipped when Playwright is not installed"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
+
+[tool.uv]
+package = false

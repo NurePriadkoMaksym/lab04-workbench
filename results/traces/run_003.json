@@ -1,0 +1,57 @@
+{
+  "run_id": 3,
+  "sample": "q2_product.html",
+  "hint": "q2_product",
+  "status": "error",
+  "llm_calls": 1,
+  "tokens": 0,
+  "elapsed_s": 4.17,
+  "reviewed": false,
+  "route": [
+    "validate_request[valid]",
+    "kb_context",
+    "perceivable_auditor"
+  ],
+  "kb_citations": [
+    "[[Проблеми невеликих команд#Як Tasky їх розв'язує]]",
+    "[[Порівняння аналогів і позиціонування Tasky#Критерії порівняння]]",
+    "[[Порівняння аналогів і позиціонування Tasky#Позиціонування]]",
+    "[[Предметна область керування завданнями#Ієрархія даних]]"
+  ],
+  "warnings": [
+    "Помилка під час виконання: ValidationError: 1 validation error for AuditorFindings\nnotes\n  String should have at most 300 characters [type=string_too_long, input_value='Cannot verify the exact ...n cannot be controlled.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long"
+  ],
+  "error": "ValidationError: 1 validation error for AuditorFindings\nnotes\n  String should have at most 300 characters [type=string_too_long, input_value='Cannot verify the exact ...n cannot be controlled.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long",
+  "events": [
+    {
+      "t": 0.01,
+      "node": "validate_request",
+      "label": "Перевірка запиту",
+      "detail": "запит прийнято",
+      "route": "valid",
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 0.42,
+      "node": "kb_context",
+      "label": "Контекст з бази знань",
+      "detail": "знайдено джерел: 4",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 4.17,
+      "node": "perceivable_auditor",
+      "label": "Аудитор Perceivable (1.x.x)",
+      "detail": "помилка: 1 validation error for AuditorFindings\nnotes\n  String should have at most 300 characters [type=string_too_long, input_value='Cannot verify the exact ...n cannot be controlled.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    }
+  ],
+  "final": {
+    "status": "error"
+  }
+}

@@ -1,0 +1,13 @@
+.env
+.venv
+.git
+.claude
+.demo_data
+.pytest_cache
+**/__pycache__
+workbench.db
+results
+docs
+usability
+runs
+*.zip

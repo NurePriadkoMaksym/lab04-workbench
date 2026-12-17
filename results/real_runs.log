@@ -1,0 +1,280 @@
+Node execution failed with exception
+Traceback (most recent call last):
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 494, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 660, in _run_async_impl
+    self.__maybe_save_output_to_state(event)
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 1164, in __maybe_save_output_to_state
+    result = validate_schema(self.output_schema, result)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\utils\_schema_utils.py", line 331, in validate_schema
+    return model.model_validate_json(json_text).model_dump(exclude_none=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\pydantic\main.py", line 847, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for AuditorFindings
+notes
+  String should have at most 300 characters [type=string_too_long, input_value='Cannot verify the exact ...n cannot be controlled.', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long
+Workflow a11y_audit: cancelling 4 leftover tasks.
+Root node a11y_audit failed.
+Traceback (most recent call last):
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\agents\context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\workflow\_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node a11y_audit failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\runners.py", line 873, in _cleanup_root_task
+    await task
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 494, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 660, in _run_async_impl
+    self.__maybe_save_output_to_state(event)
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 1164, in __maybe_save_output_to_state
+    result = validate_schema(self.output_schema, result)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\google\adk\utils\_schema_utils.py", line 331, in validate_schema
+    return model.model_validate_json(json_text).model_dump(exclude_none=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LLM\lab04-workbench\.venv\Lib\site-packages\pydantic\main.py", line 847, in model_validate_json
+    return cls.__pydantic_validator__.validate_json(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for AuditorFindings
+notes
+  String should have at most 300 characters [type=string_too_long, input_value='Cannot verify the exact ...n cannot be controlled.', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long
+
+=== q1_login.html (594 символів)
+     0.0s validate_request         запит прийнято valid
+     0.7s kb_context               знайдено джерел: 3 
+     3.3s operable_auditor         порушень: 3, виконано критеріїв: 1 
+     3.7s perceivable_auditor      порушень: 5, виконано критеріїв: 1 
+     5.2s understandable_auditor   порушень: 4, виконано критеріїв: 2 
+     5.2s audit_join               знахідки трьох аудиторів об'єднано 
+     9.7s report_writer            чернетка: 12 порушень, conformance=fails_A 
+     9.7s check_report             формат WCAG коректний valid
+    11.0s report_critic            вердикт: approve, оцінка 10/10 
+    11.0s decide                   рішення ухвалено approve
+    11.0s build_report             статус: approved 
+  -> run #2: approved, LLM 5, токенів 15177, 11.03 с, порушень 12, джерел БЗ 3, kb_refs []
+
+=== q2_product.html (852 символів)
+     0.0s validate_request         запит прийнято valid
+     0.4s kb_context               знайдено джерел: 4 
+     4.2s perceivable_auditor      помилка: 1 validation error for AuditorFindings
+notes
+  String should have at most 300 characters [type=string_too_long, input_value='Cannot verify the exact ...n cannot be controlled.', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long 
+  -> run #3: error, LLM 1, токенів 0, 4.17 с, порушень 0, джерел БЗ 4, kb_refs None
+  ! Помилка під час виконання: ValidationError: 1 validation error for AuditorFindings
+notes
+  String should have at most 300 characters [type=string_too_long, input_value='Cannot verify the exact ...n cannot be controlled.', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long
+
+=== q3_registration.txt (976 символів)
+     0.0s validate_request         запит прийнято valid
+     0.5s kb_context               знайдено джерел: 2 
+     3.1s operable_auditor         порушень: 5, виконано критеріїв: 2 
+     4.6s understandable_auditor   порушень: 7, виконано критеріїв: 0 
+     4.8s perceivable_auditor      порушень: 4, виконано критеріїв: 1 
+     4.8s audit_join               знахідки трьох аудиторів об'єднано 
+    11.8s report_writer            чернетка: 14 порушень, conformance=fails_A 
+    11.8s check_report             формат WCAG коректний valid
+    13.8s report_critic            вердикт: approve, оцінка 10/10 
+    13.8s decide                   рішення ухвалено approve
+    13.9s build_report             статус: approved 
+  -> run #4: approved, LLM 5, токенів 16293, 13.86 с, порушень 14, джерел БЗ 2, kb_refs []
+
+=== q4_dashboard.txt (838 символів)
+     0.0s validate_request         запит прийнято valid
+     0.5s kb_context               знайдено джерел: 4 
+     4.4s understandable_auditor   порушень: 6, виконано критеріїв: 2 
+     7.7s operable_auditor         порушень: 7, виконано критеріїв: 2 
+    11.2s perceivable_auditor      порушень: 3, виконано критеріїв: 2 
+    11.2s audit_join               знахідки трьох аудиторів об'єднано 
+    23.9s report_writer            чернетка: 15 порушень, conformance=fails_A 
+    23.9s check_report             формат WCAG коректний valid
+    25.5s report_critic            вердикт: approve, оцінка 10/10 
+    25.5s decide                   рішення ухвалено approve
+    25.5s build_report             статус: approved 
+  -> run #5: approved, LLM 5, токенів 17041, 25.53 с, порушень 15, джерел БЗ 4, kb_refs ['[[Аналоги Trello і Jira#Trello]]']
+
+=== q5_landing.html (813 символів)
+     0.0s validate_request         запит прийнято valid
+     0.4s kb_context               знайдено джерел: 2 
+     2.7s understandable_auditor   порушень: 3, виконано критеріїв: 3 
+     4.6s operable_auditor         порушень: 4, виконано критеріїв: 2 
+     6.9s perceivable_auditor      порушень: 7, виконано критеріїв: 1 
+     6.9s audit_join               знахідки трьох аудиторів об'єднано 
+    12.0s report_writer            чернетка: 11 порушень, conformance=fails_A 
+    12.0s check_report             формат WCAG коректний valid
+    16.5s report_critic            вердикт: approve, оцінка 10/10 
+    16.6s decide                   рішення ухвалено approve
+    16.6s build_report             статус: approved 
+  -> run #6: approved, LLM 5, токенів 16087, 16.55 с, порушень 11, джерел БЗ 2, kb_refs []
+
+=== tasky_dashboard.tsx (6332 символів)
+     0.0s validate_request         запит прийнято valid
+     0.4s kb_context               знайдено джерел: 4 
+     2.5s operable_auditor         порушень: 1, виконано критеріїв: 2 
+     2.6s perceivable_auditor      порушень: 2, виконано критеріїв: 2 
+     3.8s understandable_auditor   порушень: 2, виконано критеріїв: 4 
+     3.8s audit_join               знахідки трьох аудиторів об'єднано 
+     7.7s report_writer            чернетка: 5 порушень, conformance=fails_A 
+     7.7s check_report             формат WCAG коректний valid
+    10.0s report_critic            вердикт: approve, оцінка 10/10 
+    10.0s decide                   рішення ухвалено approve
+    10.0s build_report             статус: approved 
+  -> run #7: approved, LLM 5, токенів 22122, 10.01 с, порушень 5, джерел БЗ 4, kb_refs ['[[Клієнтська частина React#Сторінки і маршрути]]', '[[Клієнтська частина React#Принципи UI]]']
+
+=== tasky_invitation.tsx (2672 символів)
+     0.0s validate_request         запит прийнято valid
+     0.4s kb_context               знайдено джерел: 4 
+     3.8s perceivable_auditor      порушень: 2, виконано критеріїв: 4 
+     4.1s understandable_auditor   порушень: 1, виконано критеріїв: 4 
+     7.5s operable_auditor         порушень: 1, виконано критеріїв: 5 
+     7.5s audit_join               знахідки трьох аудиторів об'єднано 
+    10.4s report_writer            чернетка: 4 порушень, conformance=fails_A 
+    10.5s check_report             формат WCAG коректний valid
+    11.2s report_critic            вердикт: approve, оцінка 10/10 
+    11.2s decide                   рішення ухвалено approve
+    11.2s build_report             статус: approved 
+  -> run #8: approved, LLM 5, токенів 13472, 11.22 с, порушень 4, джерел БЗ 4, kb_refs ['[[Клієнтська частина React#Принципи UI]]', '[[Клієнтська частина React#Сторінки і маршрути]]', '[[Запрошення до команди#Прийняття]]']
+
+=== tasky_layout.tsx (2391 символів)
+     0.0s validate_request         запит прийнято valid
+     0.4s kb_context               знайдено джерел: 2 
+     1.7s operable_auditor         порушень: 0, виконано критеріїв: 3 
+     2.3s perceivable_auditor      порушень: 2, виконано критеріїв: 3 
+     2.7s understandable_auditor   порушень: 2, виконано критеріїв: 3 
+     2.7s audit_join               знахідки трьох аудиторів об'єднано 
+     5.9s report_writer            чернетка: 4 порушень, conformance=fails_A 
+     5.9s check_report             формат WCAG коректний valid
+     8.0s report_critic            вердикт: approve, оцінка 10/10 
+     8.0s decide                   рішення ухвалено approve
+     8.0s build_report             статус: approved 
+  -> run #9: approved, LLM 5, токенів 13418, 7.97 с, порушень 4, джерел БЗ 2, kb_refs ['[[Клієнтська частина React#Принципи UI]]']
+
+=== tasky_project.tsx (5765 символів)
+     0.0s validate_request         запит прийнято valid
+     0.4s kb_context               знайдено джерел: 4 
+     2.8s understandable_auditor   порушень: 3, виконано критеріїв: 2 
+     5.2s operable_auditor         порушень: 3, виконано критеріїв: 3 
+     5.3s perceivable_auditor      порушень: 3, виконано критеріїв: 3 
+     5.3s audit_join               знахідки трьох аудиторів об'єднано 
+     8.6s report_writer            чернетка: 9 порушень, conformance=fails_A 
+     8.6s check_report             формат WCAG коректний valid
+     9.5s report_critic            вердикт: approve, оцінка 10/10 
+     9.5s decide                   рішення ухвалено approve
+     9.5s build_report             статус: approved 
+  -> run #10: approved, LLM 5, токенів 22182, 9.53 с, порушень 9, джерел БЗ 4, kb_refs ['[[Канбан-дошка і статуси завдань#Пошук і фільтри]]', '[[Канбан-дошка і статуси завдань#Початковий проєкт]]']
+
+=== tasky_taskdetails.tsx (5547 символів)
+     0.0s validate_request         запит прийнято valid
+     0.5s kb_context               знайдено джерел: 4 
+     2.0s operable_auditor         порушень: 1, виконано критеріїв: 2 
+     2.6s understandable_auditor   порушень: 2, виконано критеріїв: 4 
+     3.1s perceivable_auditor      порушень: 4, виконано критеріїв: 2 
+     3.1s audit_join               знахідки трьох аудиторів об'єднано 
+     6.2s report_writer            чернетка: 5 порушень, conformance=fails_A 
+     6.2s check_report             формат WCAG коректний valid
+     7.2s report_critic            вердикт: approve, оцінка 10/10 
+     7.2s decide                   рішення ухвалено approve
+     7.2s build_report             статус: approved 
+  -> run #11: approved, LLM 5, токенів 20242, 7.25 с, порушень 5, джерел БЗ 4, kb_refs ['[[Клієнтська частина React#Сторінки і маршрути]]', '[[Доменна модель Tasky#Сутності]]']
+
+=== tasky_team.tsx (7574 символів)
+     0.0s validate_request         запит прийнято valid
+     0.4s kb_context               знайдено джерел: 4 
+     3.6s understandable_auditor   порушень: 2, виконано критеріїв: 4 
+     5.0s operable_auditor         порушень: 1, виконано критеріїв: 3 
+     5.6s perceivable_auditor      порушень: 3, виконано критеріїв: 3 
+     5.6s audit_join               знахідки трьох аудиторів об'єднано 
+    10.0s report_writer            чернетка: 6 порушень, conformance=fails_A 
+    10.0s check_report             формат WCAG коректний valid
+    15.1s report_critic            вердикт: approve, оцінка 10/10 
+    15.1s decide                   рішення ухвалено approve
+    15.1s build_report             статус: approved 
+  -> run #12: approved, LLM 5, токенів 24704, 15.08 с, порушень 6, джерел БЗ 4, kb_refs ['[[Клієнтська частина React#Сторінки і маршрути]]', '[[Доменна модель Tasky#Сутності]]', '[[Доменна модель Tasky#Дві групи сутностей]]', '[[Ролі в команді#Ролі в коді]]']
+
+? Які принципи UI прийнято в клієнтській частині Tasky?
+Основними принципами UI у клієнтській частині Tasky є простота, передбачуваність та забезпечення швидкого доступу до основних дій [[Клієнтська частина React#Принципи UI]]. Інтерфейс має бути адаптивним і зрозумілим для користувача [[Нефункціональні вимоги#Перелік]]. 
+
+Важливим аспектом є розмежування прав доступу: учасник без прав менеджера не бачить дій, до яких не має доступу [[Клієнтська частина React#Принципи UI]]. Також передбачено, що повідомлення про помилки мають бути зрозумілими для користувача [[Клієнтська частина React#Принципи UI]]. Для реалізації стилів використовується Tailwind CSS, а для іконок — бібліотека lucide-react [[Клієнтська частина React#Принципи UI]].
+  джерела: ['[[Клієнтська частина React#Принципи UI]]', '[[Нефункціональні вимоги#Перелік]]', '[[Клієнтська частина React#Сторінки і маршрути]]', '[[Вибір технологій#Чому саме так]]']
+
+? Які ролі є в команді і що кожна з них може робити в інтерфейсі?
+У системі Tasky виділяють три ролі в команді:
+
+*   **Учасник (Member):** працює з проєктами та завданнями команди, але не має прав на зміну складу команди [[Ролі в команді#Ключові правила]], [[Ролі в команді#Категорії користувачів]].
+*   **Менеджер (Manager):** додатково до функцій учасника може змінювати ролі інших користувачів [[Ролі в команді#Категорії користувачів]], [[Розбіжності документації і коду#Права на запрошення і видалення]]. Також менеджер має право видаляти завдання [[Ролі в команді#Ключові правила]].
+*   **Власник (Owner):** має повні права на команду, її учасників та робочі дані [[Ролі в команді#Категорії користувачів]]. Лише власник може запрошувати нових учасників та видаляти їх із команди [[Розбіжності документації і коду#Права на запрошення і видалення]].
+
+Важливо, що в кожній команді має залишатися щонайменше один власник, тому видалити останнього власника або зняти з нього цю роль неможливо [[Ролі в команді#Ключові правила]].
+  джерела: ['[[Ролі в команді#Ключові правила]]', '[[Ролі в команді#Категорії користувачів]]', '[[Розбіжності документації і коду#Права на запрошення і видалення]]', '[[Ролі в команді#Ролі в коді]]']
+
+? Які статуси завдань показує канбан-дошка?
+Канбан-дошка проєкту Tasky підтримує чотири статуси завдань (`MappedStatus`):
+
+*   `Todo` — відповідає колонці Backlog [[Канбан-дошка і статуси завдань#Початковий проєкт]].
+*   `InProgress` — відповідає колонкам In Progress та Review [[Канбан-дошка і статуси завдань#Початковий проєкт]].
+*   `Done` — відповідає колонці Done [[Канбан-дошка і статуси завдань#Початковий проєкт]].
+  джерела: ['[[Канбан-дошка і статуси завдань#Початковий проєкт]]', '[[Канбан-дошка і статуси завдань#Пріоритети і картка]]', '[[Канбан-дошка і статуси завдань#Пошук і фільтри]]', '[[Предметна область керування завданнями#Візуальне подання стану]]']
+
+Журнал експортовано: results/runs.csv

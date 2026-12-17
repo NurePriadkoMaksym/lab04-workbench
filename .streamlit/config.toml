@@ -1,0 +1,14 @@
+[server]
+headless = true
+maxUploadSize = 5          # МБ, = workbench.config.MAX_UPLOAD_MB
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"    # без меню розробника для користувача
+
+[theme]
+base = "light"
+primaryColor = "#0f766e"   # teal-700, як у Tasky; контраст з білим 5.5:1

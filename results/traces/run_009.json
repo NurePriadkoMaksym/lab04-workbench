@@ -1,0 +1,190 @@
+{
+  "run_id": 9,
+  "sample": "tasky_layout.tsx",
+  "hint": "AppLayout: шапка і навігація, StatusMessage, EmptyState",
+  "status": "approved",
+  "llm_calls": 5,
+  "tokens": 13418,
+  "elapsed_s": 7.97,
+  "reviewed": true,
+  "route": [
+    "validate_request[valid]",
+    "kb_context",
+    "operable_auditor",
+    "perceivable_auditor",
+    "understandable_auditor",
+    "audit_join",
+    "report_writer",
+    "check_report[valid]",
+    "report_critic",
+    "decide[approve]",
+    "build_report"
+  ],
+  "kb_citations": [
+    "[[Клієнтська частина React#Принципи UI]]",
+    "[[Клієнтська частина React#Сторінки і маршрути]]"
+  ],
+  "warnings": [],
+  "error": "",
+  "events": [
+    {
+      "t": 0.01,
+      "node": "validate_request",
+      "label": "Перевірка запиту",
+      "detail": "запит прийнято",
+      "route": "valid",
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 0.4,
+      "node": "kb_context",
+      "label": "Контекст з бази знань",
+      "detail": "знайдено джерел: 2",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 1.73,
+      "node": "operable_auditor",
+      "label": "Аудитор Operable (2.x.x)",
+      "detail": "порушень: 0, виконано критеріїв: 3",
+      "route": null,
+      "model_call": true,
+      "tokens": 2047
+    },
+    {
+      "t": 2.3,
+      "node": "perceivable_auditor",
+      "label": "Аудитор Perceivable (1.x.x)",
+      "detail": "порушень: 2, виконано критеріїв: 3",
+      "route": null,
+      "model_call": true,
+      "tokens": 2245
+    },
+    {
+      "t": 2.72,
+      "node": "understandable_auditor",
+      "label": "Аудитор Understandable/Robust (3.x.x, 4.1.x)",
+      "detail": "порушень: 2, виконано критеріїв: 3",
+      "route": null,
+      "model_call": true,
+      "tokens": 2257
+    },
+    {
+      "t": 2.72,
+      "node": "audit_join",
+      "label": "Об'єднання знахідок",
+      "detail": "знахідки трьох аудиторів об'єднано",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 5.9,
+      "node": "report_writer",
+      "label": "Укладач звіту",
+      "detail": "чернетка: 4 порушень, conformance=fails_A",
+      "route": null,
+      "model_call": true,
+      "tokens": 3760
+    },
+    {
+      "t": 5.9,
+      "node": "check_report",
+      "label": "Детермінована перевірка WCAG",
+      "detail": "формат WCAG коректний",
+      "route": "valid",
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 7.96,
+      "node": "report_critic",
+      "label": "Рецензент звіту",
+      "detail": "вердикт: approve, оцінка 10/10",
+      "route": null,
+      "model_call": true,
+      "tokens": 3109
+    },
+    {
+      "t": 7.96,
+      "node": "decide",
+      "label": "Рішення після рецензії",
+      "detail": "рішення ухвалено",
+      "route": "approve",
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 7.97,
+      "node": "build_report",
+      "label": "Підсумковий звіт",
+      "detail": "статус: approved",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    }
+  ],
+  "final": {
+    "status": "approved",
+    "rounds": 1,
+    "report": {
+      "screen_title": "Аудит доступності AppLayout та допоміжних компонентів",
+      "summary": "Застосунок має базовий рівень доступності, але потребує критичних доопрацювань для коректної роботи зі скрінрідерами. Основними проблемами є відсутність семантичних ролей для динамічних повідомлень та недостатня ідентифікація станів без використання кольору. Усунення цих недоліків забезпечить кращий досвід для користувачів з обмеженими можливостями.",
+      "violations": [
+        {
+          "criterion": "4.1.2",
+          "criterion_name": "Name, Role, Value",
+          "level": "A",
+          "element": "StatusMessage component div",
+          "issue": "Контейнер повідомлень є звичайним div без ARIA-ролі, через що скрінрідери не озвучують динамічні зміни.",
+          "fix": "Додати атрибут role='status' або role='alert' до контейнера повідомлення.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "4.1.3",
+          "criterion_name": "Status Messages",
+          "level": "AA",
+          "element": "StatusMessage component",
+          "issue": "Відсутнє керування анонсуванням динамічних повідомлень допоміжними технологіями.",
+          "fix": "Додати aria-live='polite' до контейнера повідомлень для коректного озвучування змін.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "1.4.1",
+          "criterion_name": "Use of Color",
+          "level": "A",
+          "element": "StatusMessage (border-rose-200, bg-rose-50, text-rose-800)",
+          "issue": "Стан помилки передається лише кольором, що ускладнює сприйняття для людей з порушенням кольоросприйняття.",
+          "fix": "Додати текстовий префікс 'Error:' або 'Info:' або візуальний іконковий індикатор статусу.",
+          "severity": "moderate"
+        },
+        {
+          "criterion": "1.1.1",
+          "criterion_name": "Non-text Content",
+          "level": "A",
+          "element": "Icon elements (LogOut, UserRound, Dynamic icon in EmptyState)",
+          "issue": "Декоративні іконки не приховані від допоміжних технологій.",
+          "fix": "Додати aria-hidden='true' до компонентів іконок.",
+          "severity": "minor"
+        }
+      ],
+      "priority_fixes": [
+        "Додати role='status' та aria-live='polite' до компонента StatusMessage.",
+        "Додати aria-hidden='true' до всіх декоративних іконок у додатку.",
+        "Додати текстовий префікс (напр., 'Error:') до повідомлень про помилки в StatusMessage.",
+        "Перевірити контрастність кольорів статусу за допомогою інструментів розробника."
+      ],
+      "conformance": "fails_A",
+      "kb_refs": [
+        "[[Клієнтська частина React#Принципи UI]]"
+      ]
+    },
+    "removed_violations": [],
+    "critic_issues": [],
+    "reasons": [],
+    "markdown": "# Аудит доступності (WCAG 2.2): Аудит доступності AppLayout та допоміжних компонентів\n**Статус:** схвалено критиком; чернеток: 1; відповідність: `fails_A`\n\nЗастосунок має базовий рівень доступності, але потребує критичних доопрацювань для коректної роботи зі скрінрідерами. Основними проблемами є відсутність семантичних ролей для динамічних повідомлень та недостатня ідентифікація станів без використання кольору. Усунення цих недоліків забезпечить кращий досвід для користувачів з обмеженими можливостями.\n\n| # | Критерій | Рівень | Серйозність | Елемент | Проблема | Виправлення |\n|---|---|---|---|---|---|---|\n| 1 | 4.1.2 Name, Role, Value | A | serious | StatusMessage component div | Контейнер повідомлень є звичайним div без ARIA-ролі, через що скрінрідери не озвучують динамічні зміни. | Додати атрибут role='status' або role='alert' до контейнера повідомлення. |\n| 2 | 4.1.3 Status Messages | AA | serious | StatusMessage component | Відсутнє керування анонсуванням динамічних повідомлень допоміжними технологіями. | Додати aria-live='polite' до контейнера повідомлень для коректного озвучування змін. |\n| 3 | 1.4.1 Use of Color | A | moderate | StatusMessage (border-rose-200, bg-rose-50, text-rose-800) | Стан помилки передається лише кольором, що ускладнює сприйняття для людей з порушенням кольоросприйняття. | Додати текстовий префікс 'Error:' або 'Info:' або візуальний іконковий індикатор статусу. |\n| 4 | 1.1.1 Non-text Content | A | minor | Icon elements (LogOut, UserRound, Dynamic icon in EmptyState) | Декоративні іконки не приховані від допоміжних технологій. | Додати aria-hidden='true' до компонентів іконок. |\n\n## Першочергові виправлення\n1. Додати role='status' та aria-live='polite' до компонента StatusMessage.\n2. Додати aria-hidden='true' до всіх декоративних іконок у додатку.\n3. Додати текстовий префікс (напр., 'Error:') до повідомлень про помилки в StatusMessage.\n4. Перевірити контрастність кольорів статусу за допомогою інструментів розробника.\n\n## Контекст проєкту (база знань)\n- [[Клієнтська частина React#Принципи UI]]"
+  }
+}

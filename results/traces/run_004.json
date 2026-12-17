@@ -1,0 +1,279 @@
+{
+  "run_id": 4,
+  "sample": "q3_registration.txt",
+  "hint": "q3_registration",
+  "status": "approved",
+  "llm_calls": 5,
+  "tokens": 16293,
+  "elapsed_s": 13.86,
+  "reviewed": true,
+  "route": [
+    "validate_request[valid]",
+    "kb_context",
+    "operable_auditor",
+    "understandable_auditor",
+    "perceivable_auditor",
+    "audit_join",
+    "report_writer",
+    "check_report[valid]",
+    "report_critic",
+    "decide[approve]",
+    "build_report"
+  ],
+  "kb_citations": [
+    "[[Тест-кейси Tasky#Позитивні сценарії]]",
+    "[[Тест-кейси Tasky#Підхід до тестування]]"
+  ],
+  "warnings": [],
+  "error": "",
+  "events": [
+    {
+      "t": 0.01,
+      "node": "validate_request",
+      "label": "Перевірка запиту",
+      "detail": "запит прийнято",
+      "route": "valid",
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 0.46,
+      "node": "kb_context",
+      "label": "Контекст з бази знань",
+      "detail": "знайдено джерел: 2",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 3.11,
+      "node": "operable_auditor",
+      "label": "Аудитор Operable (2.x.x)",
+      "detail": "порушень: 5, виконано критеріїв: 2",
+      "route": null,
+      "model_call": true,
+      "tokens": 1574
+    },
+    {
+      "t": 4.58,
+      "node": "understandable_auditor",
+      "label": "Аудитор Understandable/Robust (3.x.x, 4.1.x)",
+      "detail": "порушень: 7, виконано критеріїв: 0",
+      "route": null,
+      "model_call": true,
+      "tokens": 1910
+    },
+    {
+      "t": 4.75,
+      "node": "perceivable_auditor",
+      "label": "Аудитор Perceivable (1.x.x)",
+      "detail": "порушень: 4, виконано критеріїв: 1",
+      "route": null,
+      "model_call": true,
+      "tokens": 1506
+    },
+    {
+      "t": 4.76,
+      "node": "audit_join",
+      "label": "Об'єднання знахідок",
+      "detail": "знахідки трьох аудиторів об'єднано",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 11.83,
+      "node": "report_writer",
+      "label": "Укладач звіту",
+      "detail": "чернетка: 14 порушень, conformance=fails_A",
+      "route": null,
+      "model_call": true,
+      "tokens": 6213
+    },
+    {
+      "t": 11.83,
+      "node": "check_report",
+      "label": "Детермінована перевірка WCAG",
+      "detail": "формат WCAG коректний",
+      "route": "valid",
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 13.85,
+      "node": "report_critic",
+      "label": "Рецензент звіту",
+      "detail": "вердикт: approve, оцінка 10/10",
+      "route": null,
+      "model_call": true,
+      "tokens": 5090
+    },
+    {
+      "t": 13.85,
+      "node": "decide",
+      "label": "Рішення після рецензії",
+      "detail": "рішення ухвалено",
+      "route": "approve",
+      "model_call": false,
+      "tokens": 0
+    },
+    {
+      "t": 13.86,
+      "node": "build_report",
+      "label": "Підсумковий звіт",
+      "detail": "статус: approved",
+      "route": null,
+      "model_call": false,
+      "tokens": 0
+    }
+  ],
+  "final": {
+    "status": "approved",
+    "rounds": 1,
+    "report": {
+      "screen_title": "Екран реєстрації нового користувача",
+      "summary": "Аналіз екрана реєстрації виявив критичні бар'єри, що заважають користувачам із порушеннями зору та опорно-рухового апарату успішно пройти процес входу. Основними проблемами є відсутність текстових міток, непередбачувана поведінка фокусу та неможливість обійти капчу-пазл без спеціальних навичок. Необхідно терміново виправити ці недоліки для забезпечення базової відповідності вимогам доступності WCAG.",
+      "violations": [
+        {
+          "criterion": "1.1.1",
+          "criterion_name": "Non-text Content",
+          "level": "A",
+          "element": "Puzzle CAPTCHA",
+          "issue": "Капча-пазл вимагає точних рухів та візуального сприйняття без альтернатив.",
+          "fix": "Надати текстову або аудіо-альтернативу для капчі.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "1.3.1",
+          "criterion_name": "Info and Relationships",
+          "level": "A",
+          "element": "Поля Ім'я, Телефон, Дата народження",
+          "issue": "Відсутні постійні підписи, плейсхолдери зникають під час фокусу.",
+          "fix": "Додати постійні текстові мітки через тег label.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "2.1.1",
+          "criterion_name": "Keyboard",
+          "level": "A",
+          "element": "Puzzle CAPTCHA",
+          "issue": "Капчу неможливо пройти з клавіатури.",
+          "fix": "Реалізувати доступну альтернативу перевірки для клавіатурних користувачів.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "2.2.1",
+          "criterion_name": "Timing Adjustable",
+          "level": "A",
+          "element": "Session timeout",
+          "issue": "Сесія завершується через 5 хвилин без попередження, що призводить до втрати даних.",
+          "fix": "Додати попередження та можливість продовження сесії.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "3.3.8",
+          "criterion_name": "Accessible Authentication",
+          "level": "AA",
+          "element": "Puzzle CAPTCHA",
+          "issue": "Відсутня доступна альтернатива для автентифікації.",
+          "fix": "Впровадити метод автентифікації, що не потребує розв'язання пазлів.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "1.4.1",
+          "criterion_name": "Use of Color",
+          "level": "A",
+          "element": "Поля форми під час валідації",
+          "issue": "Помилки валідації відображаються лише кольором (червона рамка).",
+          "fix": "Додати текстове повідомлення про помилку та іконку.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "3.3.2",
+          "criterion_name": "Labels or Instructions",
+          "level": "A",
+          "element": "Поля Ім'я, Телефон, Дата народження",
+          "issue": "Плейсхолдери не замінюють постійні мітки поля.",
+          "fix": "Додати видимі текстові мітки для всіх полів.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "2.5.7",
+          "criterion_name": "Dragging Movements",
+          "level": "AA",
+          "element": "Puzzle CAPTCHA",
+          "issue": "Використання перетягування як єдиного способу взаємодії.",
+          "fix": "Надати альтернативний інтерфейс, що не потребує перетягування.",
+          "severity": "serious"
+        },
+        {
+          "criterion": "1.3.5",
+          "criterion_name": "Identify Input Purpose",
+          "level": "AA",
+          "element": "Address field",
+          "issue": "Вимкнене автозаповнення полів адреси.",
+          "fix": "Увімкнути автозаповнення (видалити autocomplete='off').",
+          "severity": "moderate"
+        },
+        {
+          "criterion": "2.4.3",
+          "criterion_name": "Focus Order",
+          "level": "A",
+          "element": "Date picker",
+          "issue": "Автоматичне перенесення фокусу в календар.",
+          "fix": "Дозволити користувачу самому переходити до вибору дати.",
+          "severity": "moderate"
+        },
+        {
+          "criterion": "3.1.1",
+          "criterion_name": "Language of Page",
+          "level": "A",
+          "element": "HTML lang attribute",
+          "issue": "Не вказана мова сторінки.",
+          "fix": "Додати атрибут lang у тег html.",
+          "severity": "moderate"
+        },
+        {
+          "criterion": "3.3.7",
+          "criterion_name": "Redundant Entry",
+          "level": "A",
+          "element": "Адреса на кроці 3",
+          "issue": "Користувач змушений повторно вводити раніше надану адресу.",
+          "fix": "Зберігати дані між кроками та підставляти їх автоматично.",
+          "severity": "moderate"
+        },
+        {
+          "criterion": "4.1.3",
+          "criterion_name": "Status Messages",
+          "level": "AA",
+          "element": "Повідомлення Дані збережено",
+          "issue": "Статус не озвучується допоміжними технологіями.",
+          "fix": "Додати aria-live='polite' для повідомлень.",
+          "severity": "moderate"
+        },
+        {
+          "criterion": "3.1.2",
+          "criterion_name": "Language of Parts",
+          "level": "AA",
+          "element": "Terms of Service",
+          "issue": "Відсутня розмітка англійського тексту.",
+          "fix": "Додати атрибут lang='en' для англомовних фрагментів.",
+          "severity": "minor"
+        }
+      ],
+      "priority_fixes": [
+        "Додати видимі мітки для всіх полів форми.",
+        "Замінити капчу-пазл на доступну альтернативу (текст/аудіо).",
+        "Налаштувати попередження про завершення сесії.",
+        "Додати aria-live для статусу повідомлень.",
+        "Включити автозаповнення для поля адреси."
+      ],
+      "conformance": "fails_A",
+      "kb_refs": []
+    },
+    "removed_violations": [],
+    "critic_issues": [],
+    "reasons": [],
+    "markdown": "# Аудит доступності (WCAG 2.2): Екран реєстрації нового користувача\n**Статус:** схвалено критиком; чернеток: 1; відповідність: `fails_A`\n\nАналіз екрана реєстрації виявив критичні бар'єри, що заважають користувачам із порушеннями зору та опорно-рухового апарату успішно пройти процес входу. Основними проблемами є відсутність текстових міток, непередбачувана поведінка фокусу та неможливість обійти капчу-пазл без спеціальних навичок. Необхідно терміново виправити ці недоліки для забезпечення базової відповідності вимогам доступності WCAG.\n\n| # | Критерій | Рівень | Серйозність | Елемент | Проблема | Виправлення |\n|---|---|---|---|---|---|---|\n| 1 | 1.1.1 Non-text Content | A | critical | Puzzle CAPTCHA | Капча-пазл вимагає точних рухів та візуального сприйняття без альтернатив. | Надати текстову або аудіо-альтернативу для капчі. |\n| 2 | 1.3.1 Info and Relationships | A | critical | Поля Ім'я, Телефон, Дата народження | Відсутні постійні підписи, плейсхолдери зникають під час фокусу. | Додати постійні текстові мітки через тег label. |\n| 3 | 2.1.1 Keyboard | A | critical | Puzzle CAPTCHA | Капчу неможливо пройти з клавіатури. | Реалізувати доступну альтернативу перевірки для клавіатурних користувачів. |\n| 4 | 2.2.1 Timing Adjustable | A | critical | Session timeout | Сесія завершується через 5 хвилин без попередження, що призводить до втрати даних. | Додати попередження та можливість продовження сесії. |\n| 5 | 3.3.8 Accessible Authentication | AA | critical | Puzzle CAPTCHA | Відсутня доступна альтернатива для автентифікації. | Впровадити метод автентифікації, що не потребує розв'язання пазлів. |\n| 6 | 1.4.1 Use of Color | A | serious | Поля форми під час валідації | Помилки валідації відображаються лише кольором (червона рамка). | Додати текстове повідомлення про помилку та іконку. |\n| 7 | 3.3.2 Labels or Instructions | A | serious | Поля Ім'я, Телефон, Дата народження | Плейсхолдери не замінюють постійні мітки поля. | Додати видимі текстові мітки для всіх полів. |\n| 8 | 2.5.7 Dragging Movements | AA | serious | Puzzle CAPTCHA | Використання перетягування як єдиного способу взаємодії. | Надати альтернативний інтерфейс, що не потребує перетягування. |\n| 9 | 1.3.5 Identify Input Purpose | AA | moderate | Address field | Вимкнене автозаповнення полів адреси. | Увімкнути автозаповнення (видалити autocomplete='off'). |\n| 10 | 2.4.3 Focus Order | A | moderate | Date picker | Автоматичне перенесення фокусу в календар. | Дозволити користувачу самому переходити до вибору дати. |\n| 11 | 3.1.1 Language of Page | A | moderate | HTML lang attribute | Не вказана мова сторінки. | Додати атрибут lang у тег html. |\n| 12 | 3.3.7 Redundant Entry | A | moderate | Адреса на кроці 3 | Користувач змушений повторно вводити раніше надану адресу. | Зберігати дані між кроками та підставляти їх автоматично. |\n| 13 | 4.1.3 Status Messages | AA | moderate | Повідомлення Дані збережено | Статус не озвучується допоміжними технологіями. | Додати aria-live='polite' для повідомлень. |\n| 14 | 3.1.2 Language of Parts | AA | minor | Terms of Service | Відсутня розмітка англійського тексту. | Додати атрибут lang='en' для англомовних фрагментів. |\n\n## Першочергові виправлення\n1. Додати видимі мітки для всіх полів форми.\n2. Замінити капчу-пазл на доступну альтернативу (текст/аудіо).\n3. Налаштувати попередження про завершення сесії.\n4. Додати aria-live для статусу повідомлень.\n5. Включити автозаповнення для поля адреси."
+  }
+}
