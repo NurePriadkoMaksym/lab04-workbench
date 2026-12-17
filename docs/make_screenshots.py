@@ -72,6 +72,40 @@ def demo(page, url: str) -> None:
     page.screenshot(path=IMG / "ui_hitl_saved.png")
 
 
+def real_all(page, url: str) -> None:
+    """Усі вкладки зі справжньою моделлю: питання до БЗ, аудит сторінки TaskyWeb, історія."""
+    page.goto(url)
+    chat = page.get_by_placeholder("Наприклад: які принципи UI прийнято в Tasky?")
+    expect(chat).to_be_visible(timeout=60_000)
+    chat.fill("Які вимоги до кнопок з іконками і повідомлень про помилки в інтерфейсі Tasky?")
+    chat.press("Enter")
+    page.get_by_text("Джерела (").click(timeout=90_000)
+    time.sleep(1)
+    page.screenshot(path=IMG / "real_kb_chat.png", full_page=True)
+
+    page.get_by_role("tab", name="Команда агентів").click()
+    page.get_by_label("Назва екрана або маршрут (для пошуку контексту в базі знань)").fill(
+        "/invitations/accept — прийняття запрошення до команди")
+    page.get_by_label("HTML, код або текстовий опис екрана").fill(
+        (ROOT / "samples" / "tasky_invitation.tsx").read_text(encoding="utf-8"))
+    page.get_by_role("button", name="Запустити аудит").click()
+    expect(page.get_by_text("Готово:")).to_be_visible(timeout=240_000)
+    page.get_by_text("Готово:").click()
+    time.sleep(1)
+    page.get_by_text("Готово:").evaluate("e => e.scrollIntoView({block: 'start'})")
+    time.sleep(0.5)
+    page.screenshot(path=IMG / "real_team_status.png")
+    page.get_by_text("Контекст з бази знань:").scroll_into_view_if_needed()
+    page.screenshot(path=IMG / "real_team_report.png")
+    page.get_by_text("Людина в циклі: запис у базу знань").scroll_into_view_if_needed()
+    page.screenshot(path=IMG / "real_team_hitl.png")
+
+    page.get_by_role("tab", name="Історія і метрики").click()
+    expect(page.get_by_text("Журнал запусків і метрики")).to_be_visible(timeout=30_000)
+    time.sleep(2)
+    page.screenshot(path=IMG / "ui_history_real.png")
+
+
 def real_history(page, url: str) -> None:
     page.goto(url)
     page.get_by_role("tab", name="Історія і метрики").click()
@@ -85,15 +119,16 @@ def main() -> None:
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1400, "height": 900}, locale="uk-UA")
-        proc, url = start("tests/demo_app.py", {"WORKBENCH_DEMO_DIR": tempfile.mkdtemp(), "PYTHONPATH": str(ROOT)})
-        try:
-            demo(page, url)
-        finally:
-            proc.terminate()
-        if "--real" in sys.argv:
+        if "--no-demo" not in sys.argv:
+            proc, url = start("tests/demo_app.py", {"WORKBENCH_DEMO_DIR": tempfile.mkdtemp(), "PYTHONPATH": str(ROOT)})
+            try:
+                demo(page, url)
+            finally:
+                proc.terminate()
+        if "--real" in sys.argv or "--real-all" in sys.argv:
             proc, url = start("streamlit_app.py", {"PYTHONPATH": str(ROOT)})
             try:
-                real_history(page, url)
+                (real_all if "--real-all" in sys.argv else real_history)(page, url)
             finally:
                 proc.terminate()
         browser.close()
