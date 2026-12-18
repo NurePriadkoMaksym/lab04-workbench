@@ -1,2 +1,1 @@
-# lab04-workbench — робоче місце UX-дизайнера: аудит доступності WCAG 2.2
-
+# lab04-workbench
